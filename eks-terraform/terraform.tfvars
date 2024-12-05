@@ -28,7 +28,12 @@ worker_node_iam_role_name  = "worker-node-IAM-role"
 chart_version              = "7.7.1"
 custom_values              = "argocd_values.yaml"
 cluster_version            = "1.31"
-s3_bucket_name     = "myuser1-terraform-bucket"       
-dynamodb_table_name = "terraform-lock"
-s3_bucket_key      = "terraform/state"   # Path for the state file
-s3_bucket_encrypt  = true
+s3_bucket_name             = "myuser1-terraform-bucket"       
+dynamodb_table_name        = "terraform-lock"
+s3_bucket_key              = "terraform/state"   
+s3_bucket_encrypt          = true
+db_name                    = "springbootdb"
+db_username                = "admin"
+db_password                = "securepassword123"
+allowed_cidr_blocks        = ["10.0.0.0/16"]
+

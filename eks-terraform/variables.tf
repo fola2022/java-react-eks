@@ -97,3 +97,29 @@ variable "s3_bucket_encrypt" {
   description = "Enable server-side encryption for the S3 bucket"
   default     = true
 }
+
+variable "db_name" {
+  description = "The name of the database"
+  type        = string
+}
+
+variable "db_username" {
+  description = "Database username"
+  type        = string
+}
+
+variable "db_password" {
+  description = "Database password"
+  type        = string
+  sensitive   = true
+}
+
+variable "subnet_ids" {
+  description = "Private subnet IDs for RDS"
+  type        = list(string)
+}
+
+variable "allowed_cidr_blocks" {
+  description = "Allowed CIDR blocks to access RDS"
+  type        = list(string)
+}

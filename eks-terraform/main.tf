@@ -50,6 +50,16 @@ module "argocd" {
   depends_on    = [ module.worker_node ]  
 }
 
+module "database" {
+  source              = "./eks/database"
+  db_name             = var.db_name
+  db_username         = var.db_username
+  db_password         = var.db_password
+  subnet_ids          = module.vpc.private_subnet_ids
+  allowed_cidr_blocks = var.allowed_cidr_blocks
+}
+
+
 resource "aws_dynamodb_table" "terraform_lock" {
   name         = var.dynamodb_table_name
   billing_mode = "PAY_PER_REQUEST"
