@@ -4,6 +4,11 @@ variable "project_name" {
   default     = "java-react-app-assessment"  
 }
 
+variable "vpc_id" {
+  description = "VPC ID where resources will be created"
+  type        = string
+}
+
 variable "cidr_block" {
     type = string
 }
@@ -119,11 +124,6 @@ variable "db_password" {
   description = "Database password"
   type        = string
   sensitive   = true
-}
-
-variable "subnet_ids" {
-  description = "Private subnet IDs for RDS"
-  type        = list(string)
 }
 
 variable "allowed_cidr_blocks" {

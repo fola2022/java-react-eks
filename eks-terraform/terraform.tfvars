@@ -1,4 +1,3 @@
-
 addons = [{
   addon_name    = "eks-pod-identity-agent"
   addon_version = "v1.3.2-eksbuild.2"
@@ -33,7 +32,7 @@ dynamodb_table_name        = "terraform-lock"
 s3_bucket_key              = "terraform/state"   
 s3_bucket_encrypt          = true
 db_name                    = "springbootdb"
-db_username                = "admin"
-db_password                = "securepassword123"
+db_username                = "dbadmin"
+db_password                = "Password1!"
 allowed_cidr_blocks        = ["10.0.0.0/16"]
 

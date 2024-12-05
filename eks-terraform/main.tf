@@ -51,26 +51,12 @@ module "argocd" {
 }
 
 module "database" {
-  source              = "./eks/database"
-  db_name             = var.db_name
-  db_username         = var.db_username
-  db_password         = var.db_password
-  subnet_ids          = module.vpc.private_subnet_ids
+  source = "./eks/database"
+  vpc_id              = module.vpc.vpc_id
+  subnet_ids         = module.vpc.private_subnet_ids
+  db_name            = var.db_name
+  db_username        = var.db_username
+  db_password        = var.db_password
   allowed_cidr_blocks = var.allowed_cidr_blocks
 }
 
-
-resource "aws_dynamodb_table" "terraform_lock" {
-  name         = var.dynamodb_table_name
-  billing_mode = "PAY_PER_REQUEST"
-  hash_key     = "LockID"
-
-  attribute {
-    name = "LockID"
-    type = "S"
-  }
-}
-
-output "dynamodb_table_name" {
-  value = aws_dynamodb_table.terraform_lock.name
-}
