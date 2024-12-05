@@ -1,3 +1,9 @@
+variable "project_name" {
+  description = "The name of the project"
+  type        = string
+  default     = "java-react-app-assessment"  
+}
+
 variable "cidr_block" {
     type = string
 }
@@ -86,6 +92,7 @@ variable "s3_bucket_name" {
 
 variable "dynamodb_table_name" {
   description = "Name of the DynamoDB table used for Terraform state locking"
+  type        = string
 }
 
 variable "s3_bucket_key" {

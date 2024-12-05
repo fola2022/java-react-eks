@@ -1,9 +1,10 @@
 terraform {
   backend "s3" {
-    bucket         = var.s3_bucket_name
-    key            = var.s3_bucket_key
-    region         = var.region
-    encrypt        = var.s3_bucket_encrypt
-    dynamodb_table = var.dynamodb_table_name
+    bucket         = "myuser1-terraform-bucket"
+    key            = "${var.project_name}/terraform.tfstate"
+    region         = "us-east-1"
+    encrypt        = true
+    dynamodb_table = var.dynamodb_table_name  
   }
 }
+
