@@ -79,3 +79,21 @@ variable "custom_values" {
 variable "cluster_version" {
   type = string  
 }
+
+variable "s3_bucket_name" {
+  description = "Name of the S3 bucket used for Terraform backend"
+}
+
+variable "dynamodb_table_name" {
+  description = "Name of the DynamoDB table used for Terraform state locking"
+}
+
+variable "s3_bucket_key" {
+  description = "Path to the state file in the S3 bucket"
+  default     = "terraform/state"
+}
+
+variable "s3_bucket_encrypt" {
+  description = "Enable server-side encryption for the S3 bucket"
+  default     = true
+}
