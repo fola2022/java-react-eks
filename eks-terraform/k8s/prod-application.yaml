@@ -8,7 +8,7 @@ metadata:
   annotations:
 spec:
   destination:
-    server: 'https://kubernetes.default.svc'
+    server: 'https://18965A163A6BC45AD7085F76779791C2.gr7.us-east-1.eks.amazonaws.com'
     namespace: prod
   project: default
   source:

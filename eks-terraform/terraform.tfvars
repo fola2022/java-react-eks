@@ -35,4 +35,6 @@ db_name                    = "springbootdb"
 db_username                = "dbadmin"
 db_password                = "Password1!"
 allowed_cidr_blocks        = ["10.0.0.0/16"]
+account_ids                = ["026956291686"]
+
 

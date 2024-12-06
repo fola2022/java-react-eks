@@ -16,4 +16,4 @@ spec:
       - name: frontend
         env:
         - name: REACT_APP_BACKEND_URL
-          value: "http://dev-backend-service"
+          value: "http://backend-service"

@@ -59,4 +59,9 @@ module "database" {
   db_password        = var.db_password
   allowed_cidr_blocks = var.allowed_cidr_blocks
 }
+module "multi_account" {
+  source = "./accounts"
+
+  account_ids = var.account_ids
+}
 

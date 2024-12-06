@@ -130,3 +130,8 @@ variable "allowed_cidr_blocks" {
   description = "Allowed CIDR blocks to access RDS"
   type        = list(string)
 }
+
+variable "account_ids" {
+  description = "List of AWS account IDs allowed to access the infrastructure"
+  type        = list(string)
+}
