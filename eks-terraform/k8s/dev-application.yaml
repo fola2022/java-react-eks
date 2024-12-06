@@ -1,0 +1,27 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+  name: k8s
+  namespace: argocd
+  annotations:
+spec:
+  destination:
+    server: 'https://kubernetes.default.svc'
+    namespace: dev
+  project: default
+  source:
+    plugin:
+      name: kustomized-helm
+    path: k8s/overlays/dev
+    repoURL: "https://gitlab.com/dev5820049/java-react-app-assessment"
+    targetRevision: HEAD
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
+      - Validate=true
+      - ServerSideApply=true

@@ -14,6 +14,13 @@ spec:
     spec:
       containers:
       - name: frontend
-        image: <dockerhub-username>/frontend:latest # Update in pipeline
+        image: registry.gitlab.com/dev5820049/spring-boot-react-example:latest
         ports:
         - containerPort: 3000
+        resources:
+          requests:
+            memory: "256Mi"  
+            cpu: "250m"      
+          limits:
+            memory: "512Mi"  
+            cpu: "500m"      

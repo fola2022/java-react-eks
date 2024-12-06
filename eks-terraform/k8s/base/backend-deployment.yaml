@@ -14,9 +14,16 @@ spec:
     spec:
       containers:
       - name: backend
-        image: <dockerhub-username>/backend:latest # Update in pipeline
+        image: registry.gitlab.com/dev5820049/spring-boot-react-example:latest
         ports:
         - containerPort: 8080
         env:
         - name: DB_HOST
           value: "mysql-hostname" # To be patched in overlays
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
