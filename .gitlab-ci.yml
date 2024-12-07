@@ -10,7 +10,7 @@ check-tools:
     - argocd version
   
 include:
-  - local: k8s/overlays/dev/backend-pipeline.yml
-  - local: k8s/overlays/dev/frontend-pipeline.yml
-  - local: k8s/overlays/prod/backend-pipeline.yml
-  - local: k8s/overlays/prod/frontend-pipeline.yml
+  - local: eks-terraform/k8s/overlays/dev/backend-pipeline.yml
+  - local: eks-terraform/k8s/overlays/dev/frontend-pipeline.yml
+  - local: eks-terraform/k8s/overlays/prod/backend-pipeline.yml
+  - local: eks-terraform/k8s/overlays/prod/frontend-pipeline.yml
