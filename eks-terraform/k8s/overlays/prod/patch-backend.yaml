@@ -7,7 +7,7 @@ spec:
   selector:
     matchLabels:
       app: backend
-  template:
+  template:   
     metadata:
       labels:
         app: backend
@@ -17,6 +17,9 @@ spec:
         image: registry.gitlab.com/dev5820049/spring-boot-react-example:latest
         ports:
         - containerPort: 8080
+        env:
+            - name: DB_HOST
+              value: "terraform-20241207075957160900000005.c3ks2ssiiq1g.us-east-1.rds.amazonaws.com"
         resources:
           requests:
             memory: "256Mi"

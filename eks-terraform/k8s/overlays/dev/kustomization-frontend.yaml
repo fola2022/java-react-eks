@@ -1,0 +1,5 @@
+resources:
+- ../../base
+patchesStrategicMerge:
+- patch-frontend.yaml
+- frontend-hpa.yaml

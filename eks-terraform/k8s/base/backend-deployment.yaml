@@ -19,7 +19,7 @@ spec:
         - containerPort: 8080
         env:
         - name: DB_HOST
-          value: "mysql-hostname" # To be patched in overlays
+          value: "postgresql-hostname" # To be patched in overlays
         resources:
           requests:
             memory: "256Mi"

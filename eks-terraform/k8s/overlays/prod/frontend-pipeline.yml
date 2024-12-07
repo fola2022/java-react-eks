@@ -1,0 +1,53 @@
+stages:
+  - terraform
+  - deploy
+
+variables:
+  KUBECONFIG: "/builds/$CI_PROJECT_NAMESPACE/$CI_PROJECT_NAME/.kube/config"
+  TF_VAR_s3_bucket_name: $TF_VAR_s3_bucket_name
+  TF_VAR_dynamo_db_table: $TF_VAR_dynamodb_table_name
+  AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+  AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+  AWS_REGION: $AWS_REGION
+  KUBECONFIG_BASE64: $KUBECONFIG_BASE64 
+
+terraform:init:
+  stage: terraform
+  image: hashicorp/terraform:latest
+  script:
+    - terraform init 
+    - terraform plan -var-file="terraform.tfvars" -out=tfplan
+  artifacts:
+    paths:
+      - .terraform
+
+terraform:plan:
+  stage: terraform
+  image: hashicorp/terraform:latest
+  script:
+    - terraform plan -out=tfplan
+  artifacts:
+    paths:
+      - tfplan
+
+terraform:apply:
+  stage: terraform
+  image: hashicorp/terraform:latest
+  script:
+    - terraform apply -auto-approve tfplan
+
+deploy:backend:
+  stage: deploy
+  image: bitnami/kubectl:latest
+  before_script:
+  - echo $KUBECONFIG_BASE64 | base64 -d > $KUBECONFIG
+  script:
+    - kubectl apply -f k8s/overlays/dev/patch-frontend.yaml
+    - kubectl apply -f k8s/overlays/dev/frontend-hpa.yaml
+    - kubectl apply -f k8s/base/frontend-deployment.yaml
+    - kubectl apply -f k8s/base/frontend-service.yaml
+    - kubectl apply -f k8s/base/kustomization-frontend.yaml
+    - kubectl apply -f k8s/overlays/dev/kustomization-frontend.yaml
+    - kubectl apply -f eks-terraform/k8s/dev-application.yaml  
+    - kubectl apply -f eks-terraform/argocd/argo-cd-service-lb.yaml
+    - kubectl rollout status deployment/frontend

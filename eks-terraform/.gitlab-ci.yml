@@ -1,0 +1,16 @@
+stages:
+  - terraform
+  - deploy
+  
+check-tools:
+  image: bitnami/kubectl:latest
+  script:
+    - kubectl version --client
+    - terraform --version
+    - argocd version
+  
+include:
+  - local: k8s/overlays/dev/backend-pipeline.yml
+  - local: k8s/overlays/dev/frontend-pipeline.yml
+  - local: k8s/overlays/prod/backend-pipeline.yml
+  - local: k8s/overlays/prod/frontend-pipeline.yml

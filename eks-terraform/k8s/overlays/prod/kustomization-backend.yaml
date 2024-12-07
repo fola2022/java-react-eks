@@ -2,4 +2,5 @@ resources:
 - ../../base
 patchesStrategicMerge:
 - patch-backend.yaml
-- patch-frontend.yaml
+- backend-hpa.yaml
+
