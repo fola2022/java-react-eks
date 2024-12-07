@@ -13,6 +13,13 @@ variables:
 
 terraform:init:
   stage: terraform
+  image: debian:latest
+  before_script:
+    - apt-get update && apt-get install -y curl unzip
+    - curl -fsSL https://releases.hashicorp.com/terraform/1.5.7/terraform_1.5.7_linux_amd64.zip -o terraform.zip
+    - unzip terraform.zip
+    - mv terraform /usr/local/bin/
+    - rm terraform.zip
   script:
     - terraform init
     - terraform plan -var-file="terraform.tfvars" -out=tfplan
@@ -36,7 +43,9 @@ terraform:apply:
 deploy:backend:
   stage: deploy
   before_script:
-  - echo $KUBECONFIG_BASE64 | base64 -d > $KUBECONFIG
+    - curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+    - chmod +x kubectl && mv kubectl /usr/local/bin/
+    - echo $KUBECONFIG_BASE64 | base64 -d > $KUBECONFIG
   script:
     - kubectl apply -f k8s/overlays/dev/patch-backend.yaml
     - kubectl apply -f k8s/overlays/dev/backend-hpa.yaml
