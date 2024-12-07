@@ -46,7 +46,6 @@ module "eks_addons" {
 module "argocd" {
   source        = "./argocd"
   chart_version = var.chart_version
-  custom_values = var.custom_values
   depends_on    = [ module.worker_node ]  
 }
 
