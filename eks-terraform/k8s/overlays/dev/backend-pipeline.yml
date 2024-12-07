@@ -13,7 +13,6 @@ variables:
 
 terraform:init:
   stage: terraform
-  image: hashicorp/terraform:latest
   script:
     - terraform init
     - terraform plan -var-file="terraform.tfvars" -out=tfplan
@@ -23,7 +22,6 @@ terraform:init:
 
 terraform:plan:
   stage: terraform
-  image: hashicorp/terraform:latest
   script:
     - terraform plan -out=tfplan
   artifacts:
@@ -32,13 +30,11 @@ terraform:plan:
 
 terraform:apply:
   stage: terraform
-  image: hashicorp/terraform:latest
   script:
     - terraform apply -auto-approve tfplan
 
 deploy:backend:
   stage: deploy
-  image: bitnami/kubectl:latest
   before_script:
   - echo $KUBECONFIG_BASE64 | base64 -d > $KUBECONFIG
   script:
