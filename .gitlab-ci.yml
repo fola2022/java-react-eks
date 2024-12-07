@@ -19,7 +19,7 @@ check-tools:
     - curl -sSL -o /usr/local/bin/argocd https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64
     - chmod +x /usr/local/bin/argocd
   script:
-    - export ARGOCD_SERVER=a1170eb7c70364b029801b4f34e25506-1519808056.us-east-1.elb.amazonaws.com 
+    - export ARGOCD_SERVER=a1170eb7c70364b029801b4f34e25506-1519808056.us-east-1.elb.amazonaws.com --insecure  
     - kubectl version --client
     - terraform --version
     - argocd version
