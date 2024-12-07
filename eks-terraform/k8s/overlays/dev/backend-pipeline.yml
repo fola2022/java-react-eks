@@ -49,6 +49,5 @@ deploy:backend:
     - kubectl apply -f k8s/base/kustomization-backend.yaml
     - kubectl apply -f k8s/overlays/dev/kustomization-backend.yaml
     - kubectl apply -f eks-terraform/k8s/dev-application.yaml  
-    - kubectl apply -f eks-terraform/argocd/argo-cd-service-lb.yaml
     - kubectl rollout status deployment/backend
   
