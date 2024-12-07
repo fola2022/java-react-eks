@@ -1,34 +1,7 @@
 stages:
-  - test
   - terraform
   - deploy
   
-check-tools:
-  stage: test
-  image: debian:latest
-  before_script:
-    - apt-get update && apt-get install -y curl unzip
-    - curl -fsSL https://releases.hashicorp.com/terraform/1.5.7/terraform_1.5.7_linux_amd64.zip -o terraform.zip
-    - unzip terraform.zip
-    - mv terraform /usr/local/bin/
-    - rm terraform.zip
-    # Download and install kubectl
-    - curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
-    - chmod +x kubectl && mv kubectl /usr/local/bin/
-    # Download and install ArgoCD CLI
-    - curl -sSL -o /usr/local/bin/argocd https://github.com/argoproj/argo-cd/releases/latest/download/argocd-linux-amd64
-    - chmod +x /usr/local/bin/argocd
-  script:
-    - export ARGOCD_SERVER=a1170eb7c70364b029801b4f34e25506-1519808056.us-east-1.elb.amazonaws.com 
-    - argocd login $ARGOCD_SERVER --insecure --username $ARGOCD_USERNAME --password $ARGOCD_PASSWORD
-    - export ARGOCD_REDIS_NAME=argocd-redis 
-    - export ARGOCD_REPO_SERVER_NAME=argocd-repo-server  
-    - export ARGOCD_SERVER_NAME=argocd-server  
-    - kubectl version --client
-    - terraform --version
-    - argocd version
-    - argocd login --username $ARGOCD_USERNAME --password $ARGOCD_PASSWORD --insecure
-   
 include:
   - local: eks-terraform/k8s/overlays/dev/backend-pipeline.yml
   - local: eks-terraform/k8s/overlays/dev/frontend-pipeline.yml
