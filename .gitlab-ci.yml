@@ -1,8 +1,10 @@
 stages:
+  - test
   - terraform
   - deploy
   
 check-tools:
+  stage: test
   image: bitnami/kubectl:latest
   script:
     - kubectl version --client
