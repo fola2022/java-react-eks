@@ -82,11 +82,6 @@ variable "chart_version" {
     description = "The exact chart version of helm chart"  
 }
 
-variable "custom_values" {
-    type        = string
-    description = "file path to custom helm values file"  
-}
-
 variable "cluster_version" {
   type = string  
 }
