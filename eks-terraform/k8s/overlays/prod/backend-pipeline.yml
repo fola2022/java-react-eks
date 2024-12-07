@@ -11,53 +11,44 @@ variables:
   AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
   AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
   AWS_REGION: $AWS_REGION
-  KUBECONFIG_BASE64: $KUBECONFIG_BASE64 
+  KUBECONFIG_BASE64: $KUBECONFIG_BASE64
 
 terraform:init:
   stage: terraform
-  image: debian:latest
-  before_script:
-    - apt-get update && apt-get install -y curl unzip
-    - curl -fsSL https://releases.hashicorp.com/terraform/1.5.7/terraform_1.5.7_linux_amd64.zip -o terraform.zip
-    - unzip terraform.zip
-    - mv terraform /usr/local/bin/
-    - rm terraform.zip
+  image: hashicorp/terraform:latest
   script:
     - cd $TF_WORKING_DIR
     - terraform init
-    - terraform plan -var-file="terraform.tfvars" -out=tfplan
-  artifacts:
-    paths:
-      - $TF_WORKING_DIR/tfplan
 
 terraform:plan:
   stage: terraform
+  image: hashicorp/terraform:latest
   script:
     - cd $TF_WORKING_DIR
-    - terraform plan -out=tfplan
+    - terraform plan -var-file="terraform.tfvars" -out=tfplan
   artifacts:
     paths:
-      - $TF_WORKING_DIR/tfplan
+      - tfplan
 
 terraform:apply:
   stage: terraform
+  image: hashicorp/terraform:latest
   script:
     - cd $TF_WORKING_DIR
     - terraform apply -auto-approve tfplan
 
 deploy:backend:
   stage: deploy
+  image: bitnami/kubectl:latest
   before_script:
-    - curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
-    - chmod +x kubectl && mv kubectl /usr/local/bin/
+    - mkdir -p $(dirname $KUBECONFIG)
     - echo $KUBECONFIG_BASE64 | base64 -d > $KUBECONFIG
   script:
-    - kubectl apply -f k8s/overlays/dev/patch-backend.yaml
-    - kubectl apply -f k8s/overlays/dev/backend-hpa.yaml
-    - kubectl apply -f k8s/base/backend-deployment.yaml
-    - kubectl apply -f k8s/base/backend-service.yaml
-    - kubectl apply -f k8s/base/kustomization-backend.yaml
-    - kubectl apply -f k8s/overlays/dev/kustomization-backend.yaml
-    - kubectl apply -f eks-terraform/k8s/dev-application.yaml  
+    - kubectl apply -f $K8S_MANIFESTS_DIR/overlays/dev/patch-backend.yaml
+    - kubectl apply -f $K8S_MANIFESTS_DIR/overlays/dev/backend-hpa.yaml
+    - kubectl apply -f $K8S_MANIFESTS_DIR/base/backend-deployment.yaml
+    - kubectl apply -f $K8S_MANIFESTS_DIR/base/backend-service.yaml
+    - kubectl apply -f $K8S_MANIFESTS_DIR/base/kustomization-backend.yaml
+    - kubectl apply -f $K8S_MANIFESTS_DIR/overlays/dev/kustomization-backend.yaml
+    - kubectl apply -f $TF_WORKING_DIR/k8s/dev-application.yaml
     - kubectl rollout status deployment/backend
-  
