@@ -25,7 +25,6 @@ max_unavailable            = 1
 min_size                   = 1
 worker_node_iam_role_name  = "worker-node-IAM-role"
 chart_version              = "7.7.1"
-custom_values              = "argocd_values.yaml"
 cluster_version            = "1.31"
 s3_bucket_name             = "myuser1-terraform-bucket"       
 dynamodb_table_name        = "terraform-lock"
