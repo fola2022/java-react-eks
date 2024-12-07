@@ -4,11 +4,6 @@ variable "project_name" {
   default     = "java-react-app-assessment"  
 }
 
-variable "vpc_id" {
-  description = "VPC ID where resources will be created"
-  type        = string
-}
-
 variable "cidr_block" {
     type = string
 }
