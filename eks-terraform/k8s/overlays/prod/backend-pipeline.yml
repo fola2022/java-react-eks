@@ -68,20 +68,27 @@ terraform:apply:
     - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
     - terraform init
     - terraform apply --auto-approve
-  
-deploy:backend:
-  stage: deploy
-    - curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
-    - chmod +x kubectl && mv kubectl /usr/local/bin/  
+
+
+terraform:destroy:
+  stage: terraform
   before_script:
-    - mkdir -p $(dirname $KUBECONFIG)
-    - echo $KUBECONFIG_BASE64 | base64 -d > $KUBECONFIG
+    - curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+    - unzip awscliv2.zip
+    - ./aws/install
+    - apt-get update && apt-get install -y curl unzip
+    - curl -fsSL https://releases.hashicorp.com/terraform/1.5.7/terraform_1.5.7_linux_amd64.zip -o terraform.zip
+    - unzip terraform.zip
+    - mv terraform /usr/local/bin/
+    - rm terraform.zip
+  when: manual  
   script:
-    - kubectl apply -f $K8S_MANIFESTS_DIR/overlays/dev/patch-backend.yaml
-    - kubectl apply -f $K8S_MANIFESTS_DIR/overlays/dev/backend-hpa.yaml
-    - kubectl apply -f $K8S_MANIFESTS_DIR/base/backend-deployment.yaml
-    - kubectl apply -f $K8S_MANIFESTS_DIR/base/backend-service.yaml
-    - kubectl apply -f $K8S_MANIFESTS_DIR/base/kustomization-backend.yaml
-    - kubectl apply -f $K8S_MANIFESTS_DIR/overlays/dev/kustomization-backend.yaml
-    - kubectl apply -f $TF_WORKING_DIR/k8s/dev-application.yaml
-    - kubectl rollout status deployment/backend
+    - cd $TF_WORKING_DIR
+    - sleep 50
+    - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+    - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+    - terraform init
+    - terraform destroy --auto-approve
+  
+   
+  
