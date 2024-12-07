@@ -36,6 +36,8 @@ terraform:plan:
     - unzip terraform.zip
     - mv terraform /usr/local/bin/
     - rm terraform.zip
+  dependencies:
+    - terraform:init 
   script:
     - cd $TF_WORKING_DIR
     - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
@@ -57,6 +59,8 @@ terraform:apply:
     - unzip terraform.zip
     - mv terraform /usr/local/bin/
     - rm terraform.zip
+  dependencies:
+    - terraform:init  
   script:
     - cd $TF_WORKING_DIR
     - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
