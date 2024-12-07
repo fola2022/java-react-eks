@@ -19,7 +19,7 @@ terraform:init:
     - terraform plan -var-file="terraform.tfvars" -out=tfplan
   artifacts:
     paths:
-      - .terraform
+      - tfplan
 
 terraform:plan:
   stage: terraform
