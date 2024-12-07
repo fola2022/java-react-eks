@@ -1,5 +1,4 @@
 stages:
-  - terraform
   - deploy
   
 include:

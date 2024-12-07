@@ -4,39 +4,18 @@ stages:
 
 variables:
   KUBECONFIG: "/builds/$CI_PROJECT_NAMESPACE/$CI_PROJECT_NAME/.kube/config"
-  TF_VAR_s3_bucket_name: $TF_VAR_s3_bucket_name
-  TF_VAR_dynamo_db_table: $TF_VAR_dynamodb_table_name
   AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
   AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
   AWS_REGION: $AWS_REGION
   KUBECONFIG_BASE64: $KUBECONFIG_BASE64 
 
-terraform:init:
-  stage: terraform
-  script:
-    - terraform init 
-    - terraform plan -var-file="terraform.tfvars" -out=tfplan
-  artifacts:
-    paths:
-      - tfplan
-
-terraform:plan:
-  stage: terraform
-  script:
-    - terraform plan -out=tfplan
-  artifacts:
-    paths:
-      - tfplan
-
-terraform:apply:
-  stage: terraform
-  script:
-    - terraform apply -auto-approve tfplan
-
 deploy:backend:
   stage: deploy
+  image: debian:latest
   before_script:
-  - echo $KUBECONFIG_BASE64 | base64 -d > $KUBECONFIG
+    - echo $KUBECONFIG_BASE64 | base64 -d > $KUBECONFIG
+    - curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+    - chmod +x kubectl && mv kubectl /usr/local/bin/
   script:
     - kubectl apply -f k8s/overlays/dev/patch-frontend.yaml
     - kubectl apply -f k8s/overlays/dev/frontend-hpa.yaml
