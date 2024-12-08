@@ -12,7 +12,7 @@ spec:
     namespace: prod
   project: default
   source:  
-    path: k8s/prod
+    path: eks-terraform/k8s/prod
     repoURL: "https://gitlab.com/dev5820049/java-react-app-assessment"
     targetRevision: HEAD
   syncPolicy:
