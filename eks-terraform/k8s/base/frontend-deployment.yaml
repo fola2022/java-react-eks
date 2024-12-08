@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: frontend
-        image: registry.gitlab.com/dev5820049/spring-boot-react-example:latest
+        image: registry.gitlab.com/dev5820049/spring-boot-react-example/frontend
         ports:
         - containerPort: 3000
         resources:
