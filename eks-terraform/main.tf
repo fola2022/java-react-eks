@@ -51,7 +51,7 @@ module "argocd" {
 
 module "database" {
   source = "./eks/database"
-  vpc_id              = module.vpc.vpc_id
+  vpc_id             = module.vpc.vpc_id
   subnet_ids         = module.vpc.private_subnet_ids
   db_name            = var.db_name
   db_username        = var.db_username

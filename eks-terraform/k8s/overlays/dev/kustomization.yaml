@@ -3,4 +3,6 @@ resources:
 patchesStrategicMerge:
 - patch-backend.yaml
 - backend-hpa.yaml
+- patch-frontend.yaml
+- frontend-hpa.yaml
 

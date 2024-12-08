@@ -1,9 +1,93 @@
 stages:
   - terraform
-  - deploy
+
+variables:
+  KUBECONFIG: "/builds/$CI_PROJECT_NAMESPACE/$CI_PROJECT_NAME/.kube/config"
+  TF_WORKING_DIR: "./eks-terraform"
+  K8S_MANIFESTS_DIR: "./eks-terraform/k8s"
+  TF_VAR_s3_bucket_name: $TF_VAR_s3_bucket_name
+  TF_VAR_dynamo_db_table: $TF_VAR_dynamodb_table_name
+  AWS_REGION: $AWS_REGION
+  KUBECONFIG_BASE64: $KUBECONFIG_BASE64
+
+terraform:init:
+  stage: terraform
+  before_script:
+    - apt-get update && apt-get install -y curl unzip
+    - curl -fsSL https://releases.hashicorp.com/terraform/1.5.7/terraform_1.5.7_linux_amd64.zip -o terraform.zip
+    - unzip terraform.zip
+    - mv terraform /usr/local/bin/
+    - rm terraform.zip
+  script:
+    - cd $TF_WORKING_DIR
+    - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+    - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+    - terraform init
+
+terraform:plan:
+  stage: terraform
+  before_script:
+    - curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+    - unzip awscliv2.zip
+    - ./aws/install
+    - apt-get update && apt-get install -y curl unzip
+    - curl -fsSL https://releases.hashicorp.com/terraform/1.5.7/terraform_1.5.7_linux_amd64.zip -o terraform.zip
+    - unzip terraform.zip
+    - mv terraform /usr/local/bin/
+    - rm terraform.zip
+  dependencies:
+    - terraform:init 
+  script:
+    - cd $TF_WORKING_DIR
+    - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+    - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+    - terraform init
+    - terraform plan -var-file="terraform.tfvars" -out=tfplan
+  artifacts:
+    paths:
+      - tfplan
+
+terraform:apply:
+  stage: terraform
+  before_script:
+    - curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+    - unzip awscliv2.zip
+    - ./aws/install
+    - apt-get update && apt-get install -y curl unzip
+    - curl -fsSL https://releases.hashicorp.com/terraform/1.5.7/terraform_1.5.7_linux_amd64.zip -o terraform.zip
+    - unzip terraform.zip
+    - mv terraform /usr/local/bin/
+    - rm terraform.zip
+  dependencies:
+    - terraform:init  
+  script:
+    - cd $TF_WORKING_DIR
+    - sleep 50
+    - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+    - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+    - terraform init
+    - terraform apply --auto-approve
+
+
+terraform:destroy:
+  stage: terraform
+  before_script:
+    - curl "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o "awscliv2.zip"
+    - unzip awscliv2.zip
+    - ./aws/install
+    - apt-get update && apt-get install -y curl unzip
+    - curl -fsSL https://releases.hashicorp.com/terraform/1.5.7/terraform_1.5.7_linux_amd64.zip -o terraform.zip
+    - unzip terraform.zip
+    - mv terraform /usr/local/bin/
+    - rm terraform.zip
+  when: manual  
+  script:
+    - cd $TF_WORKING_DIR
+    - sleep 50
+    - export AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY
+    - export AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID
+    - terraform init
+    - terraform destroy --auto-approve
   
-include:
-  - local: eks-terraform/k8s/overlays/dev/backend-pipeline.yml
-  - local: eks-terraform/k8s/overlays/dev/frontend-pipeline.yml
-  - local: eks-terraform/k8s/overlays/prod/backend-pipeline.yml
-  - local: eks-terraform/k8s/overlays/prod/frontend-pipeline.yml
+   
+  
