@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: backend
-        image: registry.gitlab.com/dev5820049/spring-boot-react-example/backend
+        image: registry.gitlab.com/dev5820049/spring-boot-react-example/backend:latest
         ports:
         - containerPort: 8080
         env:
