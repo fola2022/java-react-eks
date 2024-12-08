@@ -3,11 +3,11 @@ kind: Deployment
 metadata:
   name: backend
 spec:
-  replicas: 3
+  replicas: 1
   selector:
     matchLabels:
       app: backend
-  template:   
+  template:
     metadata:
       labels:
         app: backend
@@ -18,8 +18,8 @@ spec:
         ports:
         - containerPort: 8080
         env:
-            - name: DB_HOST
-              value: "terraform-20241208061926055400000005.c3ks2ssiiq1g.us-east-1.rds.amazonaws.com"
+        - name: DB_HOST
+          value: "terraform-20241208061926055400000005.c3ks2ssiiq1g.us-east-1.rds.amazonaws.com" 
         resources:
           requests:
             memory: "256Mi"
@@ -27,4 +27,3 @@ spec:
           limits:
             memory: "512Mi"
             cpu: "500m"
-

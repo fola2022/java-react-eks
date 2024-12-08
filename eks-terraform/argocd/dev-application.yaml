@@ -3,18 +3,16 @@ kind: Application
 metadata:
   finalizers:
     - resources-finalizer.argocd.argoproj.io
-  name: k8s
+  name: k8s-dev
   namespace: argocd
   annotations:
 spec:
   destination:
-    server: 'https://kubernetes.default.svc'
+    server: https://136E16CAB0932D7CC46B1CA6A63279C2.gr7.us-east-1.eks.amazonaws.com
     namespace: dev
   project: default
-  source:
-    plugin:
-      name: kustomized-helm
-    path: k8s/overlays/dev
+  source:  
+    path: k8s/dev
     repoURL: "https://gitlab.com/dev5820049/java-react-app-assessment"
     targetRevision: HEAD
   syncPolicy:
