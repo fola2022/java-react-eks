@@ -19,11 +19,22 @@ spec:
         - containerPort: 8080
         env:
         - name: SPRING_DATASOURCE_URL
-          value: "jdbc:postgresql://terraform-20241208061926055400000005.c3ks2ssiiq1g.us-east-1.rds.amazonaws.com"
-        variables:
-          DB_USERNAME: $DB_USERNAME
-          DB_PASSWORD: $DB_PASSWORD
-          DB_HOST: $DB_HOST
+          value: "jdbc:postgresql://terraform-20241208061926055400000005.c3ks2ssiiq1g.us-east-1.rds.amazonaws.com:5432/dbadmin"
+        - name: DB_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: db-credentials
+              key: DB_USERNAME
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: db-credentials
+              key: DB_PASSWO
+        - name: DB_HOST
+          valueFrom:
+            secretKeyRef:
+              name: db-credentials
+              key: DB_HOST
         resources:
           requests:
             memory: "256Mi"
