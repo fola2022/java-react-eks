@@ -30,7 +30,6 @@ s3_bucket_name             = "myuser1-terraform-bucket"
 dynamodb_table_name        = "terraform-lock"
 s3_bucket_key              = "terraform/state"   
 s3_bucket_encrypt          = true
-db_name                    = "springbootdb"
 db_username                = "dbadmin"
 db_password                = "Password1!"
 allowed_cidr_blocks        = ["10.0.0.0/16"]
