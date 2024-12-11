@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: frontend
-        image: registry.gitlab.com/dev5820049/spring-boot-react-example/frontend:latest.v1.10
+        image: registry.gitlab.com/dev5820049/spring-boot-react-example/frontend:latest.v1.12
         env:
         - name: BACKEND_URL
           value: "http://backend-service"
