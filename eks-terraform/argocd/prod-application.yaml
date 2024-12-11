@@ -8,7 +8,7 @@ metadata:
   annotations:
 spec:
   destination:
-    server: https://136E16CAB0932D7CC46B1CA6A63279C2.gr7.us-east-1.eks.amazonaws.com
+    server: https://905942B1D2A5B104D90FC0ABFCAE2D5D.gr7.us-east-1.eks.amazonaws.com
     namespace: prod
   project: default
   source:  
