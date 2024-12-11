@@ -14,12 +14,15 @@ spec:
     spec:
       containers:
       - name: backend
-        image: registry.gitlab.com/dev5820049/spring-boot-react-example/backend:latest.v1.10
+        image: registry.gitlab.com/dev5820049/spring-boot-react-example/backend:latest.v1.12
         ports:
         - containerPort: 8080
         env:
         - name: SPRING_DATASOURCE_URL
-          value: "jdbc:postgresql://terraform-20241208061926055400000005.c3ks2ssiiq1g.us-east-1.rds.amazonaws.com:5432/dbadmin"
+          valueFrom:
+            secretKeyRef:
+              name: db-credentials
+              key: SPRING_DATASOURCE_URL
         - name: DB_USERNAME
           valueFrom:
             secretKeyRef:
